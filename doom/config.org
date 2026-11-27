@@ -92,6 +92,21 @@ Mitigation: fewer codeAction requests (no modeline code actions) and a larger co
         lsp-java-format-insert-spaces (lambda () t)))
 #+end_src
 
+**** Format on save
+Match Spotless with Google Java Format 1.28.0. The wrapper needs JDK 21+
+and the Maven cache (=~/.m2/repository= or =$MAVEN_REPO_LOCAL=).
+
+#+begin_src emacs-lisp :tangle yes
+(set-formatter! 'google-java-format
+  (list (expand-file-name "bin/google-java-format" doom-user-dir)
+        "--skip-reflowing-long-strings" "-")
+  :modes '(java-mode java-ts-mode))
+
+;; Keep Apheleia's formatter selected when LSP connects.
+(setq-hook! '(java-mode-hook java-ts-mode-hook)
+  apheleia-formatter 'google-java-format)
+#+end_src
+
 **** Debugging
 #+begin_src emacs-lisp :tangle yes
 (map! :leader "d t" #'dap-breakpoint-toggle :desc "Debugger toggle breakpoint")

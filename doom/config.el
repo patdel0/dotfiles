@@ -30,6 +30,15 @@
   (setq lsp-java-format-tab-size (lambda () 2)
         lsp-java-format-insert-spaces (lambda () t)))
 
+(set-formatter! 'google-java-format
+  (list (expand-file-name "bin/google-java-format" doom-user-dir)
+        "--skip-reflowing-long-strings" "-")
+  :modes '(java-mode java-ts-mode))
+
+;; Keep Apheleia's formatter selected when LSP connects.
+(setq-hook! '(java-mode-hook java-ts-mode-hook)
+  apheleia-formatter 'google-java-format)
+
 (map! :leader "d t" #'dap-breakpoint-toggle :desc "Debugger toggle breakpoint")
 (map! :leader "d s" #'dap-debug :desc "Debugger start")
 (map! :leader "d r" #'dap-debug-restart :desc "Debugger restart")
