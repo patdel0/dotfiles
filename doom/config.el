@@ -137,6 +137,10 @@
 
 (setq org-directory "~/org/")
 
+(with-eval-after-load 'org
+  (add-to-list 'org-agenda-files (expand-file-name "roam" org-directory) t)
+  (add-to-list 'org-agenda-files (expand-file-name "roam/daily" org-directory) t))
+
 ;; Keymaps
 (map! :leader (:prefix "t" :desc "[T]angle [O]rg file" "o" 'org-babel-tangle))
 

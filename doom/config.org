@@ -288,6 +288,10 @@ Vertical line marking the 80-character line limit.
 #+begin_src emacs-lisp :tangle yes
 (setq org-directory "~/org/")
 
+(with-eval-after-load 'org
+  (add-to-list 'org-agenda-files (expand-file-name "roam" org-directory) t)
+  (add-to-list 'org-agenda-files (expand-file-name "roam/daily" org-directory) t))
+
 ;; Keymaps
 (map! :leader (:prefix "t" :desc "[T]angle [O]rg file" "o" 'org-babel-tangle))
 #+end_src
