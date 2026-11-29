@@ -149,7 +149,7 @@ Run JUnit tests through =dap-java=, from a Java buffer with point inside the tes
 ***** Run current file
 Runs the file that is currently open in the buffer in an Eshell instance
 #+begin_src emacs-lisp :tangle yes
-(defun java-eshell()
+(defun patdel0/java-eshell()
   (interactive)
   (let ((file buffer-file-name)
         (buf (get-buffer-create "*eshell-java*")))
@@ -161,7 +161,7 @@ Runs the file that is currently open in the buffer in an Eshell instance
     (insert (format "java %s" file))
     (eshell-send-input)))
 
-(map! :leader "j e" #'java-eshell :desc "[J]ava [e]xecute code")
+(map! :leader "j e" #'patdel0/java-eshell :desc "[J]ava [e]xecute code")
 #+end_src
 
 *** Node
@@ -191,11 +191,11 @@ binary entirely, so lsp-mode's auto-install (which grabs latest) breaks ts-ls.
 
 ;; Keep Emacs indentation and LSP formatting on the project's two-space,
 ;; spaces-only convention.
-(defun my/typescript-indentation-style ()
+(defun patdel0-typescript-indentation-style-h ()
   (setq-local indent-tabs-mode nil
               tab-width 2))
-(add-hook 'typescript-ts-mode-hook #'my/typescript-indentation-style)
-(add-hook 'tsx-ts-mode-hook #'my/typescript-indentation-style)
+(add-hook 'typescript-ts-mode-hook #'patdel0-typescript-indentation-style-h)
+(add-hook 'tsx-ts-mode-hook #'patdel0-typescript-indentation-style-h)
 #+end_src
 
 lsp-mode needs an explicit indent variable for TSX's LSP formatting options.
@@ -210,11 +210,11 @@ lsp-mode needs an explicit indent variable for TSX's LSP formatting options.
 Google Java Format and Google Checkstyle use two-space indentation. Keep Emacs manual indentation aligned with that style.
 
 #+begin_src emacs-lisp :tangle yes
-(defun my/java-indentation-style ()
+(defun patdel0-java-indentation-style-h ()
   (setq-local indent-tabs-mode nil
               tab-width 2
               c-basic-offset 2))
-(add-hook 'java-mode-hook #'my/java-indentation-style)
+(add-hook 'java-mode-hook #'patdel0-java-indentation-style-h)
 #+end_src
 
 **** LSP clients
@@ -300,13 +300,13 @@ Ensures the targeted drawers are always collapsed when opening the file.
 #+begin_src emacs-lisp :tangle yes :results none
 (setq org-drawers '("PROPERTIES" "LOGBOOK"))
 
-(defun org-refold-drawers()
+(defun patdel0-org-refold-drawers-h()
   (save-excursion
     (goto-char (point-min))
     (while (re-search-forward "^:\\(PROPERTIES\\|LOGBOOK\\):" nil t)
       (org-flag-drawer t))))
 
-(add-hook! 'org-cycle-hook 'org-refold-drawers)
+(add-hook! 'org-cycle-hook 'patdel0-org-refold-drawers-h)
 #+end_src
 
 *** Anki

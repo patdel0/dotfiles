@@ -63,7 +63,7 @@
          :desc "Run test class"    "t" #'dap-java-run-test-class
          :desc "Debug test method" "d" #'dap-java-debug-test-method)))
 
-(defun java-eshell()
+(defun patdel0/java-eshell()
   (interactive)
   (let ((file buffer-file-name)
         (buf (get-buffer-create "*eshell-java*")))
@@ -75,7 +75,7 @@
     (insert (format "java %s" file))
     (eshell-send-input)))
 
-(map! :leader "j e" #'java-eshell :desc "[J]ava [e]xecute code")
+(map! :leader "j e" #'patdel0/java-eshell :desc "[J]ava [e]xecute code")
 
 (setenv "NVM_DIR" (expand-file-name "~/.nvm"))
 (let ((node-path (concat (getenv "NVM_DIR") "/versions/node/v25.2.1/bin")))
@@ -90,21 +90,21 @@
 
 ;; Keep Emacs indentation and LSP formatting on the project's two-space,
 ;; spaces-only convention.
-(defun my/typescript-indentation-style ()
+(defun patdel0-typescript-indentation-style-h ()
   (setq-local indent-tabs-mode nil
               tab-width 2))
-(add-hook 'typescript-ts-mode-hook #'my/typescript-indentation-style)
-(add-hook 'tsx-ts-mode-hook #'my/typescript-indentation-style)
+(add-hook 'typescript-ts-mode-hook #'patdel0-typescript-indentation-style-h)
+(add-hook 'tsx-ts-mode-hook #'patdel0-typescript-indentation-style-h)
 
 (with-eval-after-load 'lsp-mode
   (add-to-list 'lsp--formatting-indent-alist
                '(tsx-ts-mode . typescript-ts-mode-indent-offset)))
 
-(defun my/java-indentation-style ()
+(defun patdel0-java-indentation-style-h ()
   (setq-local indent-tabs-mode nil
               tab-width 2
               c-basic-offset 2))
-(add-hook 'java-mode-hook #'my/java-indentation-style)
+(add-hook 'java-mode-hook #'patdel0-java-indentation-style-h)
 
 (setq lsp-disabled-clients '(eslint boot-ls))
 
@@ -146,13 +146,13 @@
 
 (setq org-drawers '("PROPERTIES" "LOGBOOK"))
 
-(defun org-refold-drawers()
+(defun patdel0-org-refold-drawers-h()
   (save-excursion
     (goto-char (point-min))
     (while (re-search-forward "^:\\(PROPERTIES\\|LOGBOOK\\):" nil t)
       (org-flag-drawer t))))
 
-(add-hook! 'org-cycle-hook 'org-refold-drawers)
+(add-hook! 'org-cycle-hook 'patdel0-org-refold-drawers-h)
 
 (use-package! anki-editor)
 
