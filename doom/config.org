@@ -383,12 +383,37 @@ selected command with ~RET~.
 (use-package! gptel)
 (setq gptel-default-mode 'org-mode)
 (setq
- gptel-model 'gemini-flash-latest
+ gptel-model 'gemini-3.5-flash-lite
  gptel-backend (gptel-make-gemini "Gemini"
+                 :models '(gemini-3.5-flash-lite)
                  ;; A function is resolved per request, so the key is read
                  ;; after .env is loaded and picks up later edits to it.
                  :key (lambda () (getenv "GPTEL_API_KEY"))
                  :stream t))
+#+end_src
+**** Presets
+***** Anki note creation
+#+begin_src emacs-lisp :tangle yes
+(gptel-make-preset 'create-and-rate-questions
+  :description "Create and Rate an Org Anki note for interview relevance"
+  :rewrite-directive
+  (concat "Process each existing Org heading that contains a question as a separate Anki note.\n"
+          "Copy every heading line verbatim, including its exact number of leading asterisks. "
+          "Keep heading order and nesting, and copy all existing text, indentation, blank lines and source blocks verbatim. "
+          "Do not create headings, reindent the selection or answer any questions.\n"
+          "Score how useful studying this topic would be for a typical technical interview in the relevant language or role. "
+          "Consider whether the knowledge transfers to common interview problems, even when this exact question is rarely asked. "
+          "Use this scale: 90–100 for core skills used across many interviews (loops, collections, complexity); "
+          "70–80 for common concepts or practical tasks (Java equals/hashCode, testing boundaries); "
+          "40–60 for useful but less common details (numeric promotion rules); "
+          "20–30 for specialised knowledge with limited transfer (framework-specific settings); "
+          "0–10 for trivia or topics with almost no practical interview value. "
+          "Choose the best-fitting score in steps of 10 and put one tag, such as interview-70, in ANKI_TAGS. "
+          "Replace any previous interview score tag and preserve all other tags.\n"
+          "For each question, add missing ANKI_NOTE_TYPE (Basic), ANKI_DECK (Default) and ANKI_TAGS properties. "
+          "Keep existing note types, decks and unrelated properties. Use the existing property drawer and match its indentation. "
+          "If a drawer is missing, insert one below the heading and any planning line, matching nearby drawers when present.\n"
+          "Return the complete selection as raw Org text, without commentary or Markdown fences."))
 #+end_src
 
 ** Discord
