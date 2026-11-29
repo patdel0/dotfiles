@@ -42,7 +42,6 @@
 (map! :leader "d t" #'dap-breakpoint-toggle :desc "Debugger toggle breakpoint")
 (map! :leader "d s" #'dap-debug :desc "Debugger start")
 (map! :leader "d r" #'dap-debug-restart :desc "Debugger restart")
-(map! :leader "d j" #'dap-java-debug-test-class :desc "Debug JUnit test")
 (map! :leader "d d" #'dap-disconnect :desc "Debugger disconnect")
 (map! :leader "d n" #'dap-next :desc "Debugger next")
 (map! :leader "d o" #'dap-step-out :desc "Debugger step over")
@@ -54,14 +53,15 @@
 (map! :leader "d b b" #'dap-ui-breakpoints-browse :desc "Debugger Breakpoints Browse")
 (map! :leader "d b c" #'dap-breakpoint-delete-all :desc "Debugger Breakpoint Clear")
 
-(after! lsp-java
-  (require 'dap-java)
-  (map! :map java-mode-map
-        :localleader
-        (:prefix ("t" . "test")
-         :desc "Run test method"   "s" #'dap-java-run-test-method
-         :desc "Run test class"    "t" #'dap-java-run-test-class
-         :desc "Debug test method" "d" #'dap-java-debug-test-method)))
+(load! "lisp/java-tests")
+
+(map! :leader
+      (:prefix ("j" . "Java")
+       (:prefix ("t" . "Tests")
+        :desc "Run test method"    "m" #'patdel0/java-run-test-method
+        :desc "Run test class"     "c" #'patdel0/java-run-test-class
+        :desc "Debug test method"  "d" #'dap-java-debug-test-method
+        :desc "Debug test class"   "D" #'dap-java-debug-test-class)))
 
 (defun patdel0/java-eshell()
   (interactive)
@@ -117,6 +117,8 @@
            (eshell/alias "jenv" "~/.jenv/bin/jenv $*"))
 
 (setq vterm-shell "/usr/bin/zsh")
+
+(global-visual-line-mode 1)
 
 (setq-default fill-column 80)
 (add-hook! 'prog-mode-hook #'display-fill-column-indicator-mode)
@@ -188,9 +190,9 @@
         (push (cons (format "%s  [%s]" summary command)
                     (symbol-name command))
               candidates)))
-    (let ((choice (completing-read "Command description: " candidates nil t)))
-      (when-let* ((name (cdr (assoc choice candidates))))
-        (execute-extended-command prefix name)))))
+    (when-let* ((choice (completing-read "Command description: " candidates nil t))
+                (name (cdr (assoc choice candidates))))
+      (execute-extended-command prefix name))))
 
 (map! :leader
       :desc "Search command descriptions" "s c" #'patdel0/execute-command-by-description)
