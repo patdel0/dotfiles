@@ -178,6 +178,23 @@
 
 (map! :leader "s d" 'devdocs-lookup :desc "Search offline docs")
 
+(defun patdel0/execute-command-by-description (prefix)
+  "Search command descriptions and run the selected command with PREFIX."
+  (interactive "P")
+  (let ((candidates nil))
+    (dolist (command (apropos-internal "" #'commandp))
+      (when-let* ((doc (ignore-errors (documentation command t)))
+                  (summary (car (split-string doc "\n" t "[ \t]+"))))
+        (push (cons (format "%s  [%s]" summary command)
+                    (symbol-name command))
+              candidates)))
+    (let ((choice (completing-read "Command description: " candidates nil t)))
+      (when-let* ((name (cdr (assoc choice candidates))))
+        (execute-extended-command prefix name)))))
+
+(map! :leader
+      :desc "Search command descriptions" "s c" #'patdel0/execute-command-by-description)
+
 (use-package! gptel)
 (setq gptel-default-mode 'org-mode)
 (setq
