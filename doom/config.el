@@ -174,6 +174,38 @@
                         ("specials - soma fm"  . "https://somafm.com/nossl/specials.pls")   ;; Soma fm specials, mixed
                         ))
 
+(defun patdel0--zizzu-project-root (directory)
+  "Use the Zizzu Store Git root for DIRECTORY, including its frontend."
+  (let ((root (expand-file-name "~/code/github.com/zizzu-store/")))
+    (when (and (file-in-directory-p directory root)
+               (file-exists-p (expand-file-name ".git" root)))
+      root)))
+
+(after! projectile
+  (add-to-list 'projectile-project-root-functions #'patdel0--zizzu-project-root)
+  (clrhash projectile-project-root-cache))
+
+(defun patdel0/run-project-script (with-args)
+  "Run a project script, prompting for arguments when WITH-ARGS is non-nil."
+  (interactive "P")
+  (let* ((default-directory (projectile-project-root))
+         (scripts (and default-directory
+                       (file-directory-p "script")
+                       (seq-filter (lambda (name)
+                                     (let ((file (expand-file-name name "script")))
+                                       (and (file-regular-p file)
+                                            (file-executable-p file))))
+                                   (directory-files "script" nil
+                                                    directory-files-no-dot-files-regexp)))))
+    (unless scripts (user-error "No executable files in the project's script/ directory"))
+    (let* ((script (completing-read "Project script: " scripts nil t))
+           (args (when with-args
+                   (split-string-and-unquote (read-string "Script arguments: ")))))
+      (compile (mapconcat #'shell-quote-argument
+                          (cons (concat "./script/" script) args) " ")))))
+
+(map! :leader :desc "Run project script" "p S" #'patdel0/run-project-script)
+
 (map! :leader "s w" 'eww :desc "Search the web")
 (setq eww-auto-rename-buffer 'title)
 (setq eww-buffers-queryable nil)
