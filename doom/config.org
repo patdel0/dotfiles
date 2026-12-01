@@ -339,7 +339,11 @@ This autoplays the radio when emacs starts up for the first time.
                         ("metal - soma fm"   . "https://somafm.com/metal130.pls")          ;; \m/
                         ("bossa beyond - soma fm"  . "https://somafm.com/bossa256.pls")    ;; bossa nova
                         ("ambient - soma fm"  . "https://somafm.com/groovesalad256.pls")   ;; ambient and chill
-                        ("specials - soma fm"  . "https://somafm.com/nossl/specials.pls")   ;; Soma fm specials, mixed
+                        ("swiss classic - classical" . "https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128") ;; ad-free classical (128k MP3)
+                        ("venice classic - classical" . "https://uk2.streamingpulse.com/ssl/vcr2")        ;; baroque, classical & romantic
+                        ("new classics - klassik radio" . "http://stream.klassikradio.de/newclassics/mp3-192") ;; modern classical & neoclassical (192k MP3)
+                        ("piano solo - klassik radio" . "http://stream.klassikradio.de/piano/mp3-192")         ;; contemporary & classical solo piano (192k MP3)
+                        ("neoclassical - radio caprice" . "http://79.120.39.202:8002/neoclassical")            ;; 20th/21st century neoclassical
                         ))
 #+end_src
 
